@@ -1,81 +1,93 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, ArrowRight, Layers, Code2, GraduationCap } from "lucide-react";
+import { ArrowUpRight, ArrowRight, Layers, Code2, GraduationCap, Boxes, Workflow, Globe2, ChartNoAxesCombined } from "lucide-react";
 import { ProductPreview } from "@/components/product-preview";
 import { PortalAccess } from "@/components/portal-access";
 
-const deliverySteps = [
-  ["01", "Entender", "Identificamos os objetivos, os desafios e as necessidades do negócio."],
-  ["02", "Construir", "Desenvolvemos a solução com foco em usabilidade e organização."],
-  ["03", "Evoluir", "Acompanhamos os próximos passos para que a tecnologia continue fazendo sentido."],
+const solutions = [
+  { title: "Gestão", label: "01 / GESTÃO EMPRESARIAL", icon: Layers, href: "/gestao", text: "Mais visibilidade sobre operações, equipes, materiais e indicadores.", detail: "Sistemas de gestão · Processos · Dados" },
+  { title: "Digital", label: "02 / TRANSFORMAÇÃO DIGITAL", icon: Code2, href: "/digital", text: "Criamos experiências digitais e sistemas que resolvem desafios reais.", detail: "Sites · Software · Automação · IA" },
+  { title: "Educação", label: "03 / DESENVOLVIMENTO", icon: GraduationCap, href: "/educacao", text: "Conhecimento aplicado para desenvolver pessoas e negócios.", detail: "Capacitação · Estratégia · Liderança" },
 ];
 
-const solutions = [
-  { title: "Gestão", label: "01 / OPERAÇÕES", icon: Layers, href: "/gestao", text: "Sistemas para organizar processos, conectar equipes e acompanhar resultados." },
-  { title: "Digital", label: "02 / TECNOLOGIA", icon: Code2, href: "/digital", text: "Sites, sistemas personalizados, automação e inteligência artificial aplicada." },
-  { title: "Educação", label: "03 / CONHECIMENTO", icon: GraduationCap, href: "/educacao", text: "Capacitação e desenvolvimento empresarial para transformar conhecimento em execução." },
+const steps = [
+  ["01", "Entender", "Conhecemos o cenário, os objetivos e as necessidades do negócio."],
+  ["02", "Construir", "Transformamos a estratégia em uma solução digital clara e utilizável."],
+  ["03", "Evoluir", "Planejamos os próximos passos de acordo com a evolução do negócio."],
 ];
 
 export default function Home() {
   return (
-    <main id="conteudo" className="legacy-home">
-      <section className="lh-hero" aria-labelledby="hero-title">
-        <div className="container lh-hero-grid">
-          <div className="lh-hero-copy">
-            <span className="lh-eyebrow"><i /> TECNOLOGIA · GESTÃO · EDUCAÇÃO</span>
-            <h1 id="hero-title">Transformamos negócios.<br /><em>Construímos legados.</em></h1>
-            <p>Um ecossistema de soluções digitais, gestão e conhecimento para empresas que querem evoluir com estratégia.</p>
-            <div className="lh-actions">
-              <Link className="lh-primary" href="/contato">Vamos conversar <ArrowUpRight size={19} /></Link>
-              <Link className="lh-secondary" href="#projetos">Explore nossos projetos <ArrowRight size={19} /></Link>
+    <main id="conteudo" className="legacy-home legacy-v3">
+      <section className="v3-hero" aria-labelledby="hero-title">
+        <div className="container">
+          <div className="v3-hero-grid">
+            <div className="v3-hero-copy">
+              <span className="v3-kicker"><span className="v3-dot" /> ECOSSISTEMA DE SOLUÇÕES EMPRESARIAIS</span>
+              <h1 id="hero-title">O futuro do seu negócio <em>começa agora.</em></h1>
+              <p>Desenvolvemos sistemas, experiências digitais e soluções de gestão para transformar a maneira como empresas operam e evoluem.</p>
+              <div className="v3-actions">
+                <Link className="v3-button" href="/contato">Vamos conversar <ArrowUpRight size={19}/></Link>
+                <Link className="v3-outline" href="#projetos">Conheça nossos projetos <ArrowRight size={19}/></Link>
+              </div>
+            </div>
+            <div className="v3-orbit-art" role="img" aria-label="Ilustração conceitual: gestão, tecnologia e educação conectadas à Legacy">
+              <div className="v3-art-grid" aria-hidden="true"/>
+              <svg className="v3-orbits" viewBox="0 0 600 560" fill="none" aria-hidden="true">
+                <defs><linearGradient id="orbit-light" x1="60" y1="50" x2="550" y2="500" gradientUnits="userSpaceOnUse"><stop stopColor="#628eff"/><stop offset="1" stopColor="#d9b67c"/></linearGradient></defs>
+                <circle cx="300" cy="280" r="210" stroke="#8caaff" strokeOpacity=".16"/>
+                <circle cx="300" cy="280" r="154" stroke="#8caaff" strokeOpacity=".2"/>
+                <ellipse cx="300" cy="280" rx="250" ry="112" transform="rotate(-32 300 280)" stroke="url(#orbit-light)" strokeWidth="1.3"/>
+                <ellipse cx="300" cy="280" rx="250" ry="112" transform="rotate(32 300 280)" stroke="url(#orbit-light)" strokeOpacity=".5"/>
+                <path d="M300 126V434M146 280H454" stroke="#8caaff" strokeOpacity=".16"/>
+                <circle cx="300" cy="280" r="105" stroke="url(#orbit-light)" strokeOpacity=".5"/>
+              </svg>
+              <div className="v3-core" aria-hidden="true"><span>L.</span><small>LEGACY</small></div>
+              <div className="v3-node v3-node-one" aria-hidden="true"><Layers size={22}/><span>Gestão</span></div>
+              <div className="v3-node v3-node-two" aria-hidden="true"><Code2 size={22}/><span>Digital</span></div>
+              <div className="v3-node v3-node-three" aria-hidden="true"><GraduationCap size={22}/><span>Educação</span></div>
+              <span className="v3-art-label">01 — INTELIGÊNCIA CONECTADA</span>
             </div>
           </div>
-          <div className="lh-hero-art">
-            <Image src="/images/legacy-sculpture.png" alt="Escultura arquitetônica da Legacy" fill priority sizes="(max-width: 800px) 100vw, 50vw" />
-            <div className="lh-art-caption"><span>LEGACY</span><span>ESTRATÉGIA EM AÇÃO</span></div>
-          </div>
-        </div>
-        <div className="container lh-hero-bottom"><span>DA IDEIA À EXECUÇÃO</span><span>UM ECOSSISTEMA, MÚLTIPLAS POSSIBILIDADES</span></div>
-      </section>
-      <section className="lh-section section-light" id="ecossistema">
-        <div className="container">
-          <div className="lh-section-head"><div><span className="lh-eyebrow">01 / O QUE FAZEMOS</span><h2>Três frentes.<br />Uma visão de futuro.</h2></div><p>Conectamos as competências que sua empresa precisa para avançar, da operação cotidiana à transformação digital.</p></div>
-          <div className="lh-solutions">
-            {solutions.map(({title,label,icon:Icon,href,text}) => <Link href={href} className="lh-solution" key={href}><span className="lh-eyebrow">{label}</span><Icon size={35} strokeWidth={1.4}/><h3>Legacy {title}</h3><p>{text}</p><span className="lh-card-link">Conheça a solução <ArrowUpRight size={19}/></span></Link>)}
-          </div>
+          <div className="v3-hero-strip"><span><Boxes size={18}/> Produtos digitais</span><span><Workflow size={18}/> Operações conectadas</span><span><Globe2 size={18}/> Transformação empresarial</span></div>
         </div>
       </section>
-      <section className="lh-section lh-work section-dark" id="projetos">
+
+      <section className="v3-section v3-paper" id="ecossistema">
         <div className="container">
-          <div className="lh-section-head"><div><span className="lh-eyebrow">02 / PROJETOS SELECIONADOS</span><h2>Da estratégia<br />à execução.</h2></div><p>Conheça como nossas soluções aproximam tecnologia e necessidades reais de negócio.</p></div>
-          <article className="lh-feature">
-            <div className="lh-feature-copy"><span className="lh-eyebrow">PRODUTO PRÓPRIO / CONSTRUÇÃO</span><h3>Legacy Gestor</h3><p>Gestão de obras, materiais, equipes e indicadores em um ambiente conectado.</p><Link className="lh-secondary" href="/gestao">Conhecer o sistema <ArrowUpRight size={19}/></Link></div>
-            <div className="lh-feature-art"><ProductPreview /></div>
+          <div className="v3-heading"><div><span className="v3-kicker">01 — NOSSAS SOLUÇÕES</span><h2>Uma visão integrada.<br/>Três formas de avançar.</h2></div><p>Da organização da operação à inovação digital, conectamos tecnologia e estratégia ao contexto de cada empresa.</p></div>
+          <div className="v3-solutions">
+            {solutions.map(({title,label,icon:Icon,href,text,detail}) => (
+              <Link href={href} className="v3-solution" key={href}>
+                <div className="v3-solution-top"><span className="v3-kicker">{label}</span><ArrowUpRight size={24}/></div>
+                <div className="v3-solution-icon"><Icon size={39} strokeWidth={1.4}/></div>
+                <h3>Legacy {title}</h3><p>{text}</p><small>{detail}</small>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="v3-section v3-projects" id="projetos">
+        <div className="container">
+          <div className="v3-heading"><div><span className="v3-kicker">02 — PRODUTOS E PROJETOS</span><h2>Ideias que se tornam<br/><em>soluções reais.</em></h2></div><p>Conheça o produto que estamos desenvolvendo para o setor da construção e descubra o potencial de uma solução sob medida.</p></div>
+          <article className="v3-case">
+            <div className="v3-case-visual"><ProductPreview/></div>
+            <div className="v3-case-info"><div><span className="v3-kicker">PRODUTO PRÓPRIO / CONSTRUÇÃO</span><h3>Legacy Gestor</h3><p>Um ambiente conectado para acompanhar obras, materiais, equipes, custos e indicadores.</p><div className="v3-tags"><span>Gestão de obras</span><span>Software</span><span>Operações</span></div></div><Link className="v3-outline" href="/gestao">Conhecer o produto <ArrowUpRight size={20}/></Link></div>
           </article>
-          <Link className="lh-project-next" href="/digital"><div><span className="lh-eyebrow">DESENVOLVIMENTO SOB MEDIDA</span><h3>Seu próximo projeto.</h3><p>Experiências digitais construídas para os objetivos do seu negócio.</p></div><ArrowUpRight size={32}/></Link>
+          <div className="v3-project-bottom"><div><span className="v3-kicker">DESENVOLVIMENTO SOB MEDIDA</span><h3>O seu desafio pode ser nosso próximo projeto.</h3></div><Link className="v3-button" href="/digital">Explore Legacy Digital <ArrowUpRight size={19}/></Link></div>
         </div>
       </section>
-      <section className="lh-section lh-method section-light" aria-labelledby="method-title">
-        <div className="container">
-          <div className="lh-section-head"><div><span className="lh-eyebrow">03 / COMO TRABALHAMOS</span><h2 id="method-title">Clareza em cada etapa.</h2></div><p>Da primeira conversa à evolução da solução, o foco permanece no que importa para o seu negócio.</p></div>
-          <div className="lh-method-grid">{deliverySteps.map(([number,title,description]) => <article key={number}><span className="lh-eyebrow">{number}</span><h3>{title}</h3><p>{description}</p></article>)}</div>
+
+      <section className="v3-section v3-paper" id="sobre">
+        <div className="container v3-about">
+          <div><span className="v3-kicker">03 — SOBRE A LEGACY</span><h2>Mais do que tecnologia.<br/>Uma direção para crescer.</h2><p>Unimos gestão, conhecimento e desenvolvimento digital para criar soluções que façam sentido na prática. Nosso foco está em simplificar processos e abrir possibilidades para os negócios.</p><Link className="v3-dark-link" href="/sobre">Conheça nossa visão <ArrowUpRight size={19}/></Link></div>
+          <div className="v3-about-graphic" aria-hidden="true"><ChartNoAxesCombined size={60} strokeWidth={1}/><span>ESTRATÉGIA</span><strong>Conhecimento.<br/>Tecnologia.<br/>Execução.</strong><div className="v3-about-lines"><i/><i/><i/><i/><i/></div></div>
         </div>
       </section>
-      <section className="lh-section section-light" id="sobre">
-        <div className="container lh-about">
-          <div className="lh-about-art lh-ecosystem-art" role="img" aria-label="Ilustração conceitual do ecossistema Legacy: gestão, tecnologia e educação conectadas">
-            <div className="lh-eco-brand">LEGACY<span>ECOSSISTEMA INTEGRADO</span></div>
-            <div className="lh-eco-modules" aria-hidden="true">
-              <div><Layers size={28}/><strong>Gestão</strong><small>Operações e indicadores</small></div>
-              <div><Code2 size={28}/><strong>Digital</strong><small>Sistemas e automação</small></div>
-              <div><GraduationCap size={28}/><strong>Educação</strong><small>Conhecimento e estratégia</small></div>
-            </div>
-            <span className="lh-eco-caption">TECNOLOGIA QUE CONECTA NEGÓCIOS</span>
-          </div>
-          <div className="lh-about-copy"><span className="lh-eyebrow">04 / SOBRE NÓS</span><h2>Mais do que ferramentas. Uma direção.</h2><p>A Legacy conecta tecnologia, educação e gestão para ajudar empresas a organizar suas operações e construir novas possibilidades de crescimento.</p><Link className="lh-dark-link" href="/sobre">Conheça a Legacy <ArrowUpRight size={19}/></Link></div>
-        </div>
+      <section className="v3-section v3-process">
+        <div className="container"><div className="v3-heading"><div><span className="v3-kicker">04 — NOSSO MÉTODO</span><h2>Da conversa à evolução.</h2></div><p>Um caminho de trabalho orientado ao contexto de cada negócio.</p></div><div className="v3-steps">{steps.map(([n,title,desc])=><article key={n}><span className="v3-kicker">{n}</span><h3>{title}</h3><p>{desc}</p></article>)}</div></div>
       </section>
-      <section className="lh-contact section-dark" id="contato"><div className="container lh-contact-grid"><div><span className="lh-eyebrow">05 / PRÓXIMO PASSO</span><h2>Vamos construir<br/>o próximo legado?</h2><p>Conte o que sua empresa precisa transformar.</p><Link className="lh-primary" href="/contato">Fale com nossa equipe <ArrowUpRight size={19}/></Link></div><div className="lh-portal"><span className="lh-eyebrow">JÁ É CLIENTE?</span><h3>Acesse seu ambiente.</h3><p>Encontre os produtos e sistemas Legacy.</p><PortalAccess /></div></div></section>
+      <section className="v3-section v3-contact" id="contato"><div className="container v3-contact-grid"><div><span className="v3-kicker">05 — PRÓXIMO PASSO</span><h2>Vamos construir<br/>o próximo legado?</h2><p>Conte o que sua empresa precisa transformar.</p><Link className="v3-button" href="/contato">Fale com nossa equipe <ArrowUpRight size={19}/></Link></div><div className="v3-portal"><span className="v3-kicker">ÁREA DO CLIENTE</span><h3>Seu ambiente Legacy.</h3><p>Acesso aos produtos e sistemas contratados.</p><PortalAccess/></div></div></section>
     </main>
   );
 }
