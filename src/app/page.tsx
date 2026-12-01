@@ -37,14 +37,22 @@ export default function Home() {
                 <defs><linearGradient id="orbit-light" x1="60" y1="50" x2="550" y2="500" gradientUnits="userSpaceOnUse"><stop stopColor="#628eff"/><stop offset="1" stopColor="#d9b67c"/></linearGradient></defs>
                 <circle cx="300" cy="280" r="210" stroke="#8caaff" strokeOpacity=".16"/>
                 <circle cx="300" cy="280" r="154" stroke="#8caaff" strokeOpacity=".2"/>
-                <ellipse cx="300" cy="280" rx="250" ry="112" transform="rotate(-32 300 280)" stroke="url(#orbit-light)" strokeWidth="1.3"/>
-                <ellipse cx="300" cy="280" rx="250" ry="112" transform="rotate(32 300 280)" stroke="url(#orbit-light)" strokeOpacity=".5"/>
+                <g className="v3-orbit-rotator v3-orbit-rotator-a">
+                  <g transform="rotate(-32 300 280)">
+                    <ellipse cx="300" cy="280" rx="250" ry="112" stroke="url(#orbit-light)" strokeWidth="1.3"/>
+                    <g className="v3-loop-particle v3-loop-particle-blue"><circle r="10" fill="#90b1ff" opacity=".18"/><circle r="4" fill="#c5d7ff"/></g>
+                  </g>
+                </g>
+                <g className="v3-orbit-rotator v3-orbit-rotator-b">
+                  <g transform="rotate(32 300 280)">
+                    <ellipse cx="300" cy="280" rx="250" ry="112" stroke="url(#orbit-light)" strokeOpacity=".5"/>
+                    <g className="v3-loop-particle v3-loop-particle-gold"><circle r="10" fill="#d9b67c" opacity=".2"/><circle r="4" fill="#ffe1a6"/></g>
+                  </g>
+                </g>
                 <path d="M300 126V434M146 280H454" stroke="#8caaff" strokeOpacity=".16"/>
                 <circle cx="300" cy="280" r="105" stroke="url(#orbit-light)" strokeOpacity=".5"/>
-                <g className="v3-orbit-spark v3-orbit-spark-blue"><circle r="10" fill="#90b1ff" opacity=".18"/><circle r="4" fill="#c5d7ff"/></g>
-                <g className="v3-orbit-spark v3-orbit-spark-gold"><circle r="10" fill="#d9b67c" opacity=".2"/><circle r="4" fill="#ffe1a6"/></g>
               </svg>
-              <div className="v3-core" aria-hidden="true"><span>L.</span><small>LEGACY</small></div>
+              <div className="v3-core" aria-hidden="true"><svg className="v3-core-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M6 3h11v25h20v9H6V3Z" fill="currentColor"/><path d="M17 3h8v17l-8 8V3Z" fill="currentColor" opacity=".45"/></svg><small>LEGACY</small></div>
               <div className="v3-node v3-node-one" aria-hidden="true"><Layers size={22}/><span>Gestão</span></div>
               <div className="v3-node v3-node-two" aria-hidden="true"><Code2 size={22}/><span>Digital</span></div>
               <div className="v3-node v3-node-three" aria-hidden="true"><GraduationCap size={22}/><span>Educação</span></div>
