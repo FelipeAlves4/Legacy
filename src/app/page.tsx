@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, ArrowRight, Layers, Code2, GraduationCap, Boxes, Workflow, Globe2, ChartNoAxesCombined } from "lucide-react";
 import { ProductPreview } from "@/components/product-preview";
 import { PortalAccess } from "@/components/portal-access";
+import { Reveal } from "@/components/reveal";
 
 const solutions = [
   { title: "Gestão", label: "01 / GESTÃO EMPRESARIAL", icon: Layers, href: "/gestao", text: "Mais visibilidade sobre operações, equipes, materiais e indicadores.", detail: "Sistemas de gestão · Processos · Dados" },
@@ -71,11 +72,35 @@ export default function Home() {
 
       <section className="v3-section v3-projects" id="projetos">
         <div className="container">
-          <div className="v3-heading"><div><span className="v3-kicker">02 — PRODUTOS E PROJETOS</span><h2>Ideias que se tornam<br/><em>soluções reais.</em></h2></div><p>Conheça o produto que estamos desenvolvendo para o setor da construção e descubra o potencial de uma solução sob medida.</p></div>
-          <article className="v3-case">
+          <div className="v3-heading"><div><span className="v3-kicker">02 — PRODUTOS E PROJETOS</span><h2>Ideias que se tornam<br/><em>soluções reais.</em></h2></div><p>Conheça projetos de diferentes segmentos: sistemas para operações empresariais e experiências digitais para iniciativas de alcance internacional.</p></div>
+          <Reveal className="v3-portfolio-reveal"><article className="v3-case">
             <div className="v3-case-visual"><ProductPreview/></div>
             <div className="v3-case-info"><div><span className="v3-kicker">PRODUTO PRÓPRIO / CONSTRUÇÃO</span><h3>Legacy Gestor</h3><p>Um ambiente conectado para acompanhar obras, materiais, equipes, custos e indicadores.</p><div className="v3-tags"><span>Gestão de obras</span><span>Software</span><span>Operações</span></div></div><Link className="v3-outline" href="/gestao">Conhecer o produto <ArrowUpRight size={20}/></Link></div>
-          </article>
+          </article></Reveal>
+          <Reveal className="v3-portfolio-reveal">
+            <article className="v3-case v3-raquete-case">
+              <a className="v3-raquete-visual" href="https://www.raquetedobem.com.br/pt" target="_blank" rel="noopener noreferrer" aria-label="Abrir o site Raquete do Bem em nova aba">
+                <div className="v3-raquete-grid" aria-hidden="true"/>
+                <svg className="v3-raquete-court" viewBox="0 0 640 440" fill="none" aria-hidden="true">
+                  <rect x="68" y="52" width="504" height="336" rx="3" stroke="#e8ce9a" strokeOpacity=".75" strokeWidth="2"/>
+                  <rect x="68" y="84" width="504" height="272" stroke="#e8ce9a" strokeOpacity=".65"/>
+                  <path d="M320 52V388M174 84V356M466 84V356M174 220H466" stroke="#e8ce9a" strokeOpacity=".6" strokeWidth="2"/>
+                  <circle cx="466" cy="120" r="8" fill="#e8ce9a"/>
+                  <circle cx="466" cy="120" r="22" stroke="#e8ce9a" strokeOpacity=".25"/>
+                </svg>
+                <div className="v3-raquete-art-copy"><span>ESPORTE · PROPÓSITO · CONEXÃO</span><strong>Raquete<br/>do Bem<span>.</span></strong><small>A quadra representa a vida.</small></div>
+                <span className="v3-raquete-open"><ArrowUpRight size={24}/></span>
+                <span className="v3-raquete-note">COMPOSIÇÃO CONCEITUAL DO PROJETO</span>
+              </a>
+              <div className="v3-raquete-info">
+                <span className="v3-kicker">PROJETO INSTITUCIONAL / ESPORTE</span>
+                <h3>Raquete do Bem</h3>
+                <p>Uma experiência digital que apresenta a filosofia do movimento, seus núcleos, iniciativas e conexões internacionais.</p>
+                <div className="v3-tags"><span>Design responsivo</span><span>Website institucional</span><span>PT · EN · ES</span></div>
+                <a className="v3-outline" href="https://www.raquetedobem.com.br/pt" target="_blank" rel="noopener noreferrer">Visitar site do projeto <ArrowUpRight size={20}/></a>
+              </div>
+            </article>
+          </Reveal>
           <div className="v3-project-bottom"><div><span className="v3-kicker">DESENVOLVIMENTO SOB MEDIDA</span><h3>O seu desafio pode ser nosso próximo projeto.</h3></div><Link className="v3-button" href="/digital">Explore Legacy Digital <ArrowUpRight size={19}/></Link></div>
         </div>
       </section>
