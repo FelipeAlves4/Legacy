@@ -40,6 +40,8 @@ export default function Home() {
                 <ellipse cx="300" cy="280" rx="250" ry="112" transform="rotate(32 300 280)" stroke="url(#orbit-light)" strokeOpacity=".5"/>
                 <path d="M300 126V434M146 280H454" stroke="#8caaff" strokeOpacity=".16"/>
                 <circle cx="300" cy="280" r="105" stroke="url(#orbit-light)" strokeOpacity=".5"/>
+                <g className="v3-orbit-spark v3-orbit-spark-blue"><circle r="10" fill="#90b1ff" opacity=".18"/><circle r="4" fill="#c5d7ff"/></g>
+                <g className="v3-orbit-spark v3-orbit-spark-gold"><circle r="10" fill="#d9b67c" opacity=".2"/><circle r="4" fill="#ffe1a6"/></g>
               </svg>
               <div className="v3-core" aria-hidden="true"><span>L.</span><small>LEGACY</small></div>
               <div className="v3-node v3-node-one" aria-hidden="true"><Layers size={22}/><span>Gestão</span></div>
