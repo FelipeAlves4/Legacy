@@ -2161,3 +2161,14 @@ em {
 .lh-portal .portal-state { color:#cbd7e6; }
 @media(max-width:800px) { .lh-method-grid { grid-template-columns:1fr; gap:24px; } }
 @media(min-width:801px) and (max-width:1200px) { .desktop-nav { gap:12px; } .header-inner { gap:15px; } }
+
+.lh-ecosystem-art { display:flex; flex-direction:column; justify-content:center; gap:28px; padding:clamp(20px,3vw,44px); background:#101d30; color:#f5f4f0; min-height:350px; aspect-ratio:auto; border:1px solid #263b55; }
+.lh-eco-brand { font-size:clamp(26px,4vw,48px); letter-spacing:.16em; font-weight:750; line-height:1.2; }
+.lh-eco-brand span { display:block; color:#d8ba80; font-size:10px; letter-spacing:.15em; margin-top:10px; }
+.lh-eco-modules { display:grid; gap:10px; grid-template-columns:repeat(3,minmax(0,1fr)); }
+.lh-eco-modules>div { display:flex; flex-direction:column; gap:9px; min-width:0; padding:14px 10px; border:1px solid #ffffff30; background:#172a42; }
+.lh-eco-modules svg { color:#d8ba80; }
+.lh-eco-modules strong { font-size:14px; }
+.lh-eco-modules small { font-size:11px; line-height:1.5; color:#b9c7d9; overflow-wrap:anywhere; }
+.lh-eco-caption { font-size:10px; letter-spacing:.12em; color:#b9c7d9; }
+@media(max-width:480px) { .lh-ecosystem-art { min-height:0; } .lh-eco-modules { grid-template-columns:1fr; } .lh-eco-modules>div { display:grid; grid-template-columns:30px 1fr; align-items:center; } .lh-eco-modules small { grid-column:2; } }
