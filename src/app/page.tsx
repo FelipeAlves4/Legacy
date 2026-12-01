@@ -63,7 +63,15 @@ export default function Home() {
       </section>
       <section className="lh-section section-light" id="sobre">
         <div className="container lh-about">
-          <div className="lh-about-art"><Image src="/images/architecture.png" alt="Arquitetura contemporânea" fill sizes="(max-width: 800px) 100vw, 50vw"/></div>
+          <div className="lh-about-art lh-ecosystem-art" role="img" aria-label="Ilustração conceitual do ecossistema Legacy: gestão, tecnologia e educação conectadas">
+            <div className="lh-eco-brand">LEGACY<span>ECOSSISTEMA INTEGRADO</span></div>
+            <div className="lh-eco-modules" aria-hidden="true">
+              <div><Layers size={28}/><strong>Gestão</strong><small>Operações e indicadores</small></div>
+              <div><Code2 size={28}/><strong>Digital</strong><small>Sistemas e automação</small></div>
+              <div><GraduationCap size={28}/><strong>Educação</strong><small>Conhecimento e estratégia</small></div>
+            </div>
+            <span className="lh-eco-caption">TECNOLOGIA QUE CONECTA NEGÓCIOS</span>
+          </div>
           <div className="lh-about-copy"><span className="lh-eyebrow">04 / SOBRE NÓS</span><h2>Mais do que ferramentas. Uma direção.</h2><p>A Legacy conecta tecnologia, educação e gestão para ajudar empresas a organizar suas operações e construir novas possibilidades de crescimento.</p><Link className="lh-dark-link" href="/sobre">Conheça a Legacy <ArrowUpRight size={19}/></Link></div>
         </div>
       </section>
