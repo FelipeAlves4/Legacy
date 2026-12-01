@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, MoveRight } from "lucide-react";
@@ -133,7 +132,7 @@ export default async function InteriorPage({
                   informação em direção.
                 </p>
                 <p>
-                  Nosso compromisso conceitual é criar soluções relevantes para
+                  Nosso compromisso é desenvolver soluções relevantes para
                   os desafios concretos das empresas, com atenção à experiência
                   de quem toma decisões e de quem faz a operação acontecer.
                 </p>
@@ -141,14 +140,13 @@ export default async function InteriorPage({
               </div>
             </div>
           </section>
-          <div className="interior-photo">
-            <Image
-              src="/images/architecture.png"
-              alt="Escadaria de arquitetura contemporânea iluminada pela luz do sol"
-              fill
-              sizes="100vw"
-            />
-          </div>
+          <section className="section-dark" aria-label="Competências da Legacy">
+            <div className="container interior-tech-panel">
+              <div><strong>Gestão</strong><p>Organização de processos, equipes e informações para apoiar decisões.</p></div>
+              <div><strong>Tecnologia</strong><p>Desenvolvimento de sistemas, integração e automação.</p></div>
+              <div><strong>Educação</strong><p>Conhecimento aplicado à evolução de pessoas e negócios.</p></div>
+            </div>
+          </section>
         </>
       )}
       {slug === "ecossistema" && (
