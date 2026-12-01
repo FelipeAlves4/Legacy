@@ -4,6 +4,12 @@ import { ArrowUpRight, ArrowRight, Layers, Code2, GraduationCap } from "lucide-r
 import { ProductPreview } from "@/components/product-preview";
 import { PortalAccess } from "@/components/portal-access";
 
+const deliverySteps = [
+  ["01", "Entender", "Identificamos os objetivos, os desafios e as necessidades do negócio."],
+  ["02", "Construir", "Desenvolvemos a solução com foco em usabilidade e organização."],
+  ["03", "Evoluir", "Acompanhamos os próximos passos para que a tecnologia continue fazendo sentido."],
+];
+
 const solutions = [
   { title: "Gestão", label: "01 / OPERAÇÕES", icon: Layers, href: "/gestao", text: "Sistemas para organizar processos, conectar equipes e acompanhar resultados." },
   { title: "Digital", label: "02 / TECNOLOGIA", icon: Code2, href: "/digital", text: "Sites, sistemas personalizados, automação e inteligência artificial aplicada." },
@@ -49,13 +55,19 @@ export default function Home() {
           <Link className="lh-project-next" href="/digital"><div><span className="lh-eyebrow">DESENVOLVIMENTO SOB MEDIDA</span><h3>Seu próximo projeto.</h3><p>Experiências digitais construídas para os objetivos do seu negócio.</p></div><ArrowUpRight size={32}/></Link>
         </div>
       </section>
+      <section className="lh-section lh-method section-light" aria-labelledby="method-title">
+        <div className="container">
+          <div className="lh-section-head"><div><span className="lh-eyebrow">03 / COMO TRABALHAMOS</span><h2 id="method-title">Clareza em cada etapa.</h2></div><p>Da primeira conversa à evolução da solução, o foco permanece no que importa para o seu negócio.</p></div>
+          <div className="lh-method-grid">{deliverySteps.map(([number,title,description]) => <article key={number}><span className="lh-eyebrow">{number}</span><h3>{title}</h3><p>{description}</p></article>)}</div>
+        </div>
+      </section>
       <section className="lh-section section-light" id="sobre">
         <div className="container lh-about">
           <div className="lh-about-art"><Image src="/images/architecture.png" alt="Arquitetura contemporânea" fill sizes="(max-width: 800px) 100vw, 50vw"/></div>
-          <div className="lh-about-copy"><span className="lh-eyebrow">03 / SOBRE NÓS</span><h2>Mais do que ferramentas. Uma direção.</h2><p>A Legacy conecta tecnologia, educação e gestão para ajudar empresas a organizar suas operações e construir novas possibilidades de crescimento.</p><Link className="lh-dark-link" href="/sobre">Conheça a Legacy <ArrowUpRight size={19}/></Link></div>
+          <div className="lh-about-copy"><span className="lh-eyebrow">04 / SOBRE NÓS</span><h2>Mais do que ferramentas. Uma direção.</h2><p>A Legacy conecta tecnologia, educação e gestão para ajudar empresas a organizar suas operações e construir novas possibilidades de crescimento.</p><Link className="lh-dark-link" href="/sobre">Conheça a Legacy <ArrowUpRight size={19}/></Link></div>
         </div>
       </section>
-      <section className="lh-contact section-dark" id="contato"><div className="container lh-contact-grid"><div><span className="lh-eyebrow">04 / PRÓXIMO PASSO</span><h2>Vamos construir<br/>o próximo legado?</h2><p>Conte o que sua empresa precisa transformar.</p><Link className="lh-primary" href="/contato">Fale com nossa equipe <ArrowUpRight size={19}/></Link></div><div className="lh-portal"><span className="lh-eyebrow">JÁ É CLIENTE?</span><h3>Acesse seu ambiente.</h3><p>Encontre os produtos e sistemas Legacy.</p><PortalAccess /></div></div></section>
+      <section className="lh-contact section-dark" id="contato"><div className="container lh-contact-grid"><div><span className="lh-eyebrow">05 / PRÓXIMO PASSO</span><h2>Vamos construir<br/>o próximo legado?</h2><p>Conte o que sua empresa precisa transformar.</p><Link className="lh-primary" href="/contato">Fale com nossa equipe <ArrowUpRight size={19}/></Link></div><div className="lh-portal"><span className="lh-eyebrow">JÁ É CLIENTE?</span><h3>Acesse seu ambiente.</h3><p>Encontre os produtos e sistemas Legacy.</p><PortalAccess /></div></div></section>
     </main>
   );
 }
