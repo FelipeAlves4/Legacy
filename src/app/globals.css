@@ -2270,3 +2270,51 @@ em {
 @media(max-width:1000px) { .v3-hero h1 { font-size:clamp(44px,6.2vw,75px); } .v3-solutions { gap:10px; } }
 @media(max-width:800px) { .header-inner { height:72px; } .v3-hero { padding-top:112px; } .v3-hero-grid,.v3-heading,.v3-about,.v3-contact-grid { grid-template-columns:1fr; } .v3-hero h1 { font-size:clamp(44px,9.5vw,74px); } .v3-orbit-art { max-width:560px; width:100%; margin:0 auto; } .v3-heading { gap:18px; } .v3-solutions,.v3-steps,.interior-tech-panel { grid-template-columns:1fr; } .v3-solution { min-height:0; } .v3-case-info,.v3-project-bottom { flex-direction:column; align-items:flex-start; } .v3-about-graphic { min-height:310px; } .v3-hero-strip { grid-template-columns:1fr; } .v3-hero-strip>span { border-bottom:1px solid #a9c3ff20; padding:13px 0; } .interior-hero { padding-top:110px; padding-bottom:65px; } .interior-hero-grid { padding-top:35px; } }
 @media(max-width:420px) { .v3-actions { flex-direction:column; align-items:stretch; } .v3-node { font-size:11px; padding:8px; gap:5px; } .v3-node svg { width:16px; } .v3-art-label { font-size:8px; } }
+
+/* Hero motion — progressive enhancement, no runtime dependencies. */
+@keyframes legacy-hero-enter {
+  from { opacity:0; transform:translateY(22px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes legacy-orbit-enter {
+  from { opacity:0; transform:scale(.96); }
+  to { opacity:1; transform:scale(1); }
+}
+@keyframes legacy-orbit-travel {
+  from { offset-distance:0%; opacity:0; }
+  8%, 90% { opacity:1; }
+  to { offset-distance:100%; opacity:0; }
+}
+@keyframes legacy-node-float {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-8px); }
+}
+@keyframes legacy-core-breathe {
+  0%,100% { box-shadow:0 20px 70px #0008,inset 0 0 25px #91b1ff18; }
+  50% { box-shadow:0 20px 70px #0008,0 0 38px #729bff32,inset 0 0 38px #91b1ff30; }
+}
+.v3-hero .v3-actions a svg { transition:transform .25s var(--ease); }
+.v3-hero .v3-actions a:hover svg,.v3-hero .v3-actions a:focus-visible svg { transform:translate(3px,-2px); }
+@media (prefers-reduced-motion: no-preference) {
+  .v3-hero-copy>.v3-kicker { animation:legacy-hero-enter .65s var(--ease) both; }
+  .v3-hero-copy>h1 { animation:legacy-hero-enter .85s .10s var(--ease) both; }
+  .v3-hero-copy>p { animation:legacy-hero-enter .8s .23s var(--ease) both; }
+  .v3-hero-copy>.v3-actions { animation:legacy-hero-enter .8s .36s var(--ease) both; }
+  .v3-orbit-art { animation:legacy-orbit-enter 1.15s .1s var(--ease) both; }
+  .v3-hero-strip { animation:legacy-hero-enter .8s .45s var(--ease) both; }
+  .v3-node-one { animation:legacy-node-float 3.6s .4s ease-in-out 1; }
+  .v3-node-two { animation:legacy-node-float 3.8s .6s ease-in-out 1; }
+  .v3-node-three { animation:legacy-node-float 3.5s .8s ease-in-out 1; }
+  .v3-core { animation:legacy-core-breathe 4s .2s ease-in-out 1; }
+  @supports (offset-path: path("M 0 0 L 10 10")) {
+    .v3-orbits::after { content:none; }
+    .v3-orbit-spark { opacity:0; offset-rotate:0deg; animation:legacy-orbit-travel 3.8s .4s linear 1 both; }
+    .v3-orbit-spark-blue { offset-path:path("M 512.012 147.520 A 250 112 -32 1 1 87.988 412.480 A 250 112 -32 1 1 512.012 147.520"); }
+    .v3-orbit-spark-gold { offset-path:path("M 512.012 412.480 A 250 112 32 1 1 87.988 147.520 A 250 112 32 1 1 512.012 412.480"); animation-delay:.7s; }
+  }
+}
+.v3-orbit-spark { opacity:0; pointer-events:none; }
+@media (prefers-reduced-motion: reduce) {
+  .v3-hero .v3-actions a svg { transition:none; }
+  .v3-hero .v3-actions a:hover svg,.v3-hero .v3-actions a:focus-visible svg { transform:none; }
+}
